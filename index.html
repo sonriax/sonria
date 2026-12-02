@@ -200,7 +200,7 @@
         const now = Date.now();
         // Throttle the sparkle creation to improve performance
         if (now - lastSparkleTime > sparkleThrottle) {
-          createSparkle(e.pageX, e.pageY, 'mouse');
+          createSparkle(e.clientX, e.clientY, 'mouse');
           lastSparkleTime = now;
         }
       }
@@ -209,7 +209,7 @@
     // Create sparkles on touch events (for mobile devices)
     document.addEventListener('touchstart', e => {
       for (let touch of e.touches) {
-        createSparkle(touch.pageX, touch.pageY, 'touch');
+        createSparkle(touch.clientX, touch.clientY, 'touch');
       }
     });
   </script>
