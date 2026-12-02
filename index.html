@@ -12,18 +12,13 @@
   <meta property="og:url" content="https://sonria.se" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://sonria.se/" />
 
-  <link rel="icon" href="https://fav.farm/🎀" type="image/x-icon" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
-
-  <script>
-    if (location.hostname === "www.sonria.se") {
-      location.href = "https://sonria.se" + location.pathname + location.search + location.hash;
-    }
-  </script>
 
   <style>
     :root {
@@ -34,6 +29,10 @@
       --input-border: #ccc;
       --button-bg: #FF69B4;
       --button-text: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     body {
@@ -62,15 +61,16 @@
     .container {
       font-size: clamp(1.5rem, 5vw, 2rem); /* Responsive font sizing */
       opacity: 0;
-      animation: fadeInText 2s ease-out forwards; /* Text fade-in animation */
+      animation: fadeIn 1.2s ease-out forwards; /* Text fade-in animation */
     }
 
     .rosett {
+      display: block;
       width: 5.5em; /* Relative width based on font size */
+      height: auto;
       max-width: 90vw;
       opacity: 0;
-      animation: fadeInImage 2s ease-out forwards; /* Image fade-in animation */
-      animation-delay: 2.5s; /* Delay for image animation */
+      animation: fadeIn 1.2s ease-out 0.6s forwards; /* Image fade-in animation */
       transition: transform 0.3s ease; /* Smooth transform on hover */
     }
 
@@ -93,13 +93,12 @@
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
       margin-top: 2rem; /* Lite avstånd från rosetten */
       opacity: 0;
-      animation: fadeInForm 2s ease-out forwards;
-      animation-delay: 3s; /* Animera in efter text och bild */
+      animation: fadeIn 1.2s ease-out 1s forwards; /* Animera in efter text och bild */
     }
 
     form input[type="email"],
     form textarea {
-      width: calc(100% - 20px); /* Justera för padding */
+      width: 100%;
       padding: 10px;
       border: 1px solid var(--input-border);
       border-radius: 4px;
@@ -132,15 +131,34 @@
       transform: translateY(-2px);
     }
 
-    @keyframes fadeInText {
-      to { opacity: 1; }
+    form button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
     }
 
-    @keyframes fadeInImage {
-      to { opacity: 1; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    @keyframes fadeInForm {
+    .form-status {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .form-status:empty {
+      display: none;
+    }
+
+    @keyframes fadeIn {
       to { opacity: 1; }
     }
 
@@ -164,24 +182,77 @@
       0% { opacity: 1; transform: translateY(0) scale(1); }
       100% { opacity: 0; transform: translateY(-20px) scale(0.5); }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .container,
+      .rosett,
+      form {
+        opacity: 1;
+        animation: none;
+      }
+
+      .rosett,
+      form button {
+        transition: none;
+      }
+
+      .rosett:hover,
+      form button:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrapper">
     <div class="container">Det mesta är omöjligt, men kul att du försöker! (✿^‿^)</div>
     <a href="https://open.spotify.com/track/2BBIUV8wIBbqc7HXObzdgH?si=a7c3d06e36cb425b" target="_blank" rel="noopener noreferrer" aria-label="Lyssna på Spotify">
-      <img src="rosett_2.png" alt="Dekorativ rosett som länkar till Spotify" class="rosett" loading="lazy" />
+      <img src="rosett.png" alt="Dekorativ rosett som länkar till Spotify" class="rosett" width="280" height="212" />
     </a>
 
-    <form action="https://formspree.io/f/xzzgprrj" method="POST">
-      <input type="email" name="email" id="email" required placeholder="ditt.namn@mail.se">
+    <form id="contact-form" action="https://formspree.io/f/xzzgprrj" method="POST">
+      <label for="email" class="visually-hidden">Din e-postadress</label>
+      <input type="email" name="email" id="email" required autocomplete="email" placeholder="ditt.namn@mail.se">
+      <label for="message" class="visually-hidden">Meddelande</label>
       <textarea name="message" id="message" required placeholder="Skriv snälla saker här!"></textarea>
-      <button type="submit">💖</button>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button type="submit" aria-label="Skicka">💖</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 
   <script>
+    // Skicka formuläret utan att lämna sidan. Utan JavaScript fungerar det som vanligt via Formspree.
+    const form = document.getElementById('contact-form');
+    const status = form.querySelector('.form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitButton.disabled = true;
+      status.textContent = 'Skickar…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error(response.status);
+        form.reset();
+        status.textContent = 'Tack! Ditt meddelande är skickat 💌';
+      } catch {
+        status.textContent = 'Något gick fel. Försök igen om en stund.';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    // Gnistor visas inte för den som bett om mindre rörelse.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     function createSparkle(x, y, type) {
+      if (reduceMotion.matches) return;
       const sparkle = document.createElement('div');
       sparkle.textContent = '✨';
       sparkle.className = `sparkle ${type}`;
