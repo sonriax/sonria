@@ -1,217 +1,532 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>sonria</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christian Andersson – digital strateg i Helsingborg | sonria</title>
+  <meta name="claude:search" content="En personlig one-pager för sonria: presentation, vad jag jobbar med, fritid och ett kontaktformulär. Lekfull kawaii-stil i krämvitt, plommon, rosa och cyan med rosettlogga och porträtt i klistermärkesram. Personlig hemsida, portfolio, om mig-sida.">
+  <meta name="description" content="Hej! Jag är Christian Andersson, Head of Digital och digital strateg i Helsingborg. Läs om vad jag jobbar med, cyklingen med Team Rynkeby och säg hej via formuläret.">
+  <link rel="canonical" href="https://sonria.se/">
+  <meta name="author" content="Christian Andersson">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFF5ED" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2A0C28" media="(prefers-color-scheme: dark)">
 
-  <meta name="description" content="Christian Andersson – digital strateg i Helsingborg." />
-  <meta property="og:title" content="sonria.se" />
-  <meta property="og:description" content="Christian Andersson – digital strateg i Helsingborg." />
-  <meta property="og:image" content="https://sonria.se/og-image.png" />
-  <meta property="og:url" content="https://sonria.se" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="sonria">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:url" content="https://sonria.se/">
+  <meta property="og:title" content="Christian Andersson – sonria">
+  <meta property="og:description" content="Digital strateg i Helsingborg med förkärlek för bra briefar, landsvägscykling och rosa rosetter.">
+  <meta property="og:image" content="https://sonria.se/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="sonria-loggan med rosetten bredvid ett porträtt av Christian Andersson.">
+  <meta property="profile:first_name" content="Christian">
+  <meta property="profile:last_name" content="Andersson">
+  <meta property="profile:username" content="sonria">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="https://fav.farm/🎀" type="image/x-icon" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/ikoner/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/bild/christian-andersson.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=Silkscreen&display=swap">
 
-  <script>
-    if (location.hostname === "www.sonria.se") {
-      location.href = "https://sonria.se" + location.pathname + location.search + location.hash;
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sonria.se/#website",
+        "url": "https://sonria.se/",
+        "name": "sonria",
+        "inLanguage": "sv-SE",
+        "publisher": { "@id": "https://sonria.se/#christian" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://sonria.se/#sida",
+        "url": "https://sonria.se/",
+        "name": "Christian Andersson – digital strateg i Helsingborg",
+        "inLanguage": "sv-SE",
+        "dateModified": "2026-12-12",
+        "isPartOf": { "@id": "https://sonria.se/#website" },
+        "mainEntity": { "@id": "https://sonria.se/#christian" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sonria.se/#christian",
+        "name": "Christian Andersson",
+        "alternateName": "sonria",
+        "url": "https://sonria.se/",
+        "image": "https://sonria.se/assets/bild/christian-andersson.webp",
+        "jobTitle": "Head of Digital",
+        "worksFor": { "@type": "Organization", "name": "Scandinavian Retail Center" },
+        "homeLocation": { "@type": "Place", "name": "Helsingborg" },
+        "alumniOf": [
+          { "@type": "EducationalOrganization", "name": "Hyper Island" },
+          { "@type": "CollegeOrUniversity", "name": "Linnéuniversitetet" }
+        ],
+        "memberOf": { "@type": "SportsTeam", "name": "Team Rynkeby Helsingborg" },
+        "knowsAbout": ["Digital strategi", "Digital marknadsföring", "Kampanjproduktion", "Projektledning", "Meta Ads", "TikTok for Business", "Google Analytics 4", "AI-verktyg"],
+        "knowsLanguage": ["sv", "en"],
+        "sameAs": ["https://www.strava.com/athletes/7053408"]
+      }
+    ]
+  }
   </script>
 
   <style>
+    /* Grafisk profil sonria v1.0 – se profil/webb/sonria-tokens.css.
+       Mål: WCAG 2.2 AA / EN 301 549. Kontraster är uträknade för varje par nedan. */
     :root {
-      --primary-bg-dark: #FF69B4; /* Deep Pink */
-      --primary-bg-light: #FFC0CB; /* Pink */
-      --text-color: #1A1A1A; /* Very Dark Gray */
-      --form-bg: rgba(255, 255, 255, 0.8); /* Lätt genomskinlig vit för formulär */
-      --input-border: #ccc;
-      --button-bg: #FF69B4;
-      --button-text: #FFFFFF;
-    }
+      color-scheme: light dark;
+      --cream: #FFF5ED; --plum: #42143F; --night: #2A0C28;
+      --hot: #FF39B9; --magenta: #E900AD; --cyan: #76E8F4; --mint: #9FFFE0; --bubble: #FFBCE5;
 
+      --bg:   light-dark(#FFF5ED, #2A0C28);
+      --ink:  light-dark(#42143F, #FFF5ED);   /* 13,9:1 / 16,5:1 */
+      --soft: light-dark(#6B4868, #D9BCD5);   /* 7,1:1 / 10,2:1 */
+      --link: light-dark(#C4008F, #FF8ACF);   /* 5,2:1 / 8,3:1 */
+      --on-link: light-dark(#FFFFFF, #2A0C28);/* 5,6:1 / 8,3:1 */
+      --card: light-dark(#FFFFFF, #42143F);
+      --line: light-dark(#E900AD, #FF39B9);   /* dekor och kanter, 3,85:1 / 5,5:1 */
+      --field: light-dark(#6B4868, #D9BCD5);  /* fältkant 7,6:1 / 8,6:1 */
+      --band: light-dark(#76E8F4, #42143F);   /* cyan band */
+      --band2: light-dark(#FFBCE5, #42143F);  /* bubblegum band */
+      --band-link: light-dark(#42143F, #FF8ACF); /* länkar på tonade ytor: 10,4:1 cyan, 9,7:1 bubblegum / 7,0:1 */
+      --shadow: light-dark(rgb(66 20 63 / .18), rgb(0 0 0 / .4));
+
+      --head: "Fredoka", "Nunito Sans", system-ui, sans-serif;
+      --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --pixel: "Silkscreen", ui-monospace, monospace;
+      --r: 18px;
+      --wrap: min(1180px, 100% - 2.5rem);
+    }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark]  { color-scheme: dark; }
+
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
     body {
-      margin: 0;
-      background-color: var(--primary-bg-light); /* Fallback for older browsers */
-      background: linear-gradient(135deg, var(--primary-bg-dark), var(--primary-bg-light));
-      color: var(--text-color);
-      font-family: "Quicksand", sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh; /* Ensures full viewport height, allows content to grow */
-      text-align: center;
-      padding: 1rem;
-      touch-action: manipulation; /* Improves touch responsiveness by disabling default browser gestures */
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 400 1.0625rem/1.6 var(--body); overflow-x: clip;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); }
+    h3 { font-size: 1.375rem; font-weight: 500; }
+    p { margin: 0 0 1em; max-width: 62ch; }
+    a { color: var(--link); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+    a:hover { text-decoration-thickness: .16em; }
+    :where(a, button, input, textarea, summary):focus-visible {
+      outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px;
+    }
+    .wrap { width: var(--wrap); margin-inline: auto; }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
 
-    .wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem; /* Space between elements */
-      max-width: 90vw;
+    /* Hoppa-länk (2.4.1) */
+    .skip {
+      position: absolute; left: 1rem; top: -4rem; z-index: 10;
+      background: var(--link); color: var(--on-link); padding: .75rem 1rem; border-radius: 10px;
+      font-weight: 700; text-decoration: none;
     }
+    .skip:focus { top: 1rem; }
 
-    .container {
-      font-size: clamp(1.5rem, 5vw, 2rem); /* Responsive font sizing */
-      opacity: 0;
-      animation: fadeInText 2s ease-out forwards; /* Text fade-in animation */
+    /* Sidhuvud */
+    header.top { padding-block: 1.25rem; }
+    header.top .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; }
+    .brand { display: inline-block; border-radius: 10px; }
+    .brand img { height: 52px; width: auto; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem; }
+    nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem;
+      border-radius: 999px; color: var(--ink); font-weight: 700; text-decoration: none;
     }
+    nav a:hover { background: var(--card); color: var(--link); text-decoration: underline; }
 
-    .rosett {
-      width: 5.5em; /* Relative width based on font size */
-      max-width: 90vw;
-      opacity: 0;
-      animation: fadeInImage 2s ease-out forwards; /* Image fade-in animation */
-      animation-delay: 2.5s; /* Delay for image animation */
-      transition: transform 0.3s ease; /* Smooth transform on hover */
+    /* Hero */
+    .hero { position: relative; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 5.5rem); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .hello {
+      display: inline-block; margin: 0 0 1rem; padding: .35rem .9rem; border-radius: 999px;
+      background: var(--mint); color: var(--plum); font-weight: 700; font-size: 1rem;
     }
-
-    .rosett:hover {
-      transform: scale(1.15) rotate(5deg);
-      cursor: pointer;
+    .lead { font-size: clamp(1.125rem, 2vw, 1.3125rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px;
+      font: 700 1.0625rem/1.2 var(--body); text-decoration: none; cursor: pointer;
+      border: 3px solid var(--link); transition: transform .2s ease, box-shadow .2s ease;
     }
+    .btn.primary { background: var(--link); color: var(--on-link); box-shadow: 4px 4px 0 var(--plum); }
+    .btn.ghost { background: transparent; color: var(--link); }
+    .btn:hover { transform: translateY(-2px); text-decoration: underline; }
+    :root:not([data-theme=light]) .btn.primary { box-shadow: 4px 4px 0 light-dark(var(--plum), #000); }
 
-    /* Formspree Form Styling */
+    .portrait { position: relative; justify-self: center; width: min(100%, 440px); }
+    .sticker {
+      background: var(--cream); padding: 12px; border-radius: 34px;
+      box-shadow: 0 0 0 4px var(--line), 10px 12px 0 var(--shadow);
+      transform: rotate(-2.5deg);
+    }
+    .sticker img { border-radius: 24px; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .badge {
+      position: absolute; right: -6%; top: 6%; width: 108px; height: 108px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--cyan); color: var(--plum);
+      box-shadow: 0 0 0 4px var(--cream), 0 0 0 7px var(--line);
+      font: 400 1.25rem/1 var(--pixel); transform: rotate(10deg);
+    }
+    .deco { position: absolute; color: var(--hot); pointer-events: none; }
+    .deco.s1 { width: 46px; left: -8%; top: 10%; }
+    .deco.s2 { width: 28px; left: 2%; bottom: 6%; color: var(--cyan); }
+    .deco.h1 { width: 40px; right: 2%; bottom: -4%; }
+    .deco.h2 { width: 26px; right: 20%; top: -6%; color: var(--magenta); }
+
+    /* Schackrutig remsa */
+    .checker {
+      height: 28px;
+      background: repeating-conic-gradient(var(--bubble) 0 25%, var(--bg) 0 50%) 0 0 / 28px 28px;
+    }
+    .checker.cyan { background: repeating-conic-gradient(var(--cyan) 0 25%, var(--bg) 0 50%) 0 0 / 28px 28px; }
+
+    section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+    .intro { max-width: 46rem; margin-bottom: 2.5rem; }
+
+    /* Om mig */
+    .about .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .facts {
+      margin: 0; padding: 1.5rem 1.75rem; background: var(--card); border-radius: var(--r);
+      box-shadow: 0 0 0 3px var(--line), 8px 10px 0 var(--shadow);
+    }
+    .facts div { padding-block: .7rem; border-bottom: 2px dashed light-dark(#FFBCE5, #6B4868); }
+    .facts div:last-child { border-bottom: 0; }
+    .facts dt { font: 600 .95rem/1.3 var(--head); color: var(--soft); }
+    .facts dd { margin: .15rem 0 0; font-weight: 700; }
+    .aside-note { margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-radius: var(--r); background: var(--band2); color: light-dark(#42143F, #FFF5ED); }
+    .aside-note h3 { display: flex; align-items: center; gap: .5rem; }
+    .aside-note h3 img { width: 44px; }
+    .aside-note p:last-child { margin-bottom: 0; }
+
+    /* Kort */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .card {
+      position: relative; background: var(--card); border-radius: var(--r); padding: 1.75rem 1.5rem 1.5rem;
+      box-shadow: 0 0 0 3px var(--line), 8px 10px 0 var(--shadow);
+    }
+    .card .ic { width: 56px; height: 56px; margin-bottom: 1rem; }
+    .card p { margin: 0; color: var(--soft); }
+
+    /* Fritid – cyan band */
+    .free { background: var(--band); color: light-dark(#42143F, #FFF5ED); }
+    .free a { color: var(--band-link); }
+    .free .card { box-shadow: 0 0 0 3px light-dark(#42143F, #FF39B9), 8px 10px 0 light-dark(rgb(66 20 63 / .25), rgb(0 0 0 / .4)); }
+    .free .card p { color: light-dark(#6B4868, #D9BCD5); }
+    .free .card { background: light-dark(#FFF5ED, #2A0C28); }
+    .strava { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+    .strava .btn { background: light-dark(#42143F, #FF8ACF); border-color: light-dark(#42143F, #FF8ACF); color: light-dark(#FFF5ED, #2A0C28); box-shadow: 4px 4px 0 light-dark(#FFF5ED, #000); }
+    .strava p { margin: 0; }
+
+    /* Kontakt */
+    .contact { background: var(--band2); color: light-dark(#42143F, #FFF5ED); }
+    .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .contact a { color: var(--band-link); }
     form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      width: 100%;
-      max-width: 300px; /* Gör formuläret mindre */
-      margin-inline: auto; /* Centrerar formuläret horisontellt */
-      padding: 1.5rem;
-      background-color: var(--form-bg);
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      margin-top: 2rem; /* Lite avstånd från rosetten */
-      opacity: 0;
-      animation: fadeInForm 2s ease-out forwards;
-      animation-delay: 3s; /* Animera in efter text och bild */
+      display: grid; gap: 1.1rem; background: var(--card); color: var(--ink); padding: clamp(1.5rem, 3vw, 2rem);
+      border-radius: var(--r); box-shadow: 0 0 0 3px var(--line), 10px 12px 0 var(--shadow);
+    }
+    label { font: 600 1.0625rem/1.3 var(--head); display: block; margin-bottom: .35rem; }
+    .hint { display: block; font: 400 .9375rem/1.4 var(--body); color: var(--soft); margin-top: .15rem; }
+    input, textarea {
+      width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: 12px;
+      border: 2px solid var(--field); background: light-dark(#FFFFFF, #2A0C28); color: var(--ink);
+      font: 400 1.0625rem/1.4 var(--body);
+    }
+    textarea { min-height: 150px; resize: vertical; }
+    input:focus-visible, textarea:focus-visible { border-color: var(--link); }
+    input:user-invalid, textarea:user-invalid { border-color: light-dark(#B00020, #FF8A9A); }
+    form .btn { justify-self: start; }
+    .form-status { margin: 0; font-weight: 700; min-height: 1.6em; }
+    .hp { display: none; }
+
+    /* Sidfot */
+    footer { padding-block: 3rem; text-align: center; }
+    footer img { width: 72px; margin: 0 auto 1rem; }
+    footer p { margin: 0 auto .5rem; color: var(--soft); }
+    footer .motto { font: 500 1.25rem/1.4 var(--head); color: var(--ink); }
+
+    /* Gnistor vid muspekaren (dekor, döljs för skärmläsare) */
+    .sparkle { position: fixed; pointer-events: none; z-index: 9; width: 16px; color: var(--hot); animation: fade 1s forwards; }
+    @keyframes fade { to { opacity: 0; transform: translateY(-20px) scale(.4) rotate(45deg); } }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .sticker { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+      .portrait:hover .sticker { transform: rotate(1.5deg) scale(1.02); }
+      .card { transition: transform .25s ease; }
+      .card:hover { transform: translateY(-4px) rotate(-.6deg); }
     }
 
-    form input[type="email"],
-    form textarea {
-      width: calc(100% - 20px); /* Justera för padding */
-      padding: 10px;
-      border: 1px solid var(--input-border);
-      border-radius: 4px;
-      font-family: "Quicksand", sans-serif;
-      font-size: 1rem;
-      color: var(--text-color);
-      background-color: #fff; /* Vit bakgrund för inputfälten */
+    @media (max-width: 820px) {
+      .hero .wrap, .about .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+      .portrait { width: min(82%, 380px); order: -1; }
+      .badge { width: 84px; height: 84px; font-size: 1rem; }
+      .brand img { height: 44px; }
+      nav { width: 100%; }
+      nav ul { justify-content: flex-start; margin-inline: -.9rem; }
     }
 
-    form textarea {
-      resize: vertical; /* Tillåt vertikal storleksändring */
-      min-height: 80px; /* Gjort textrutan lite mindre */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
-
-    form button {
-      padding: 12px 20px;
-      background-color: var(--button-bg);
-      color: var(--button-text);
-      border: none;
-      border-radius: 4px;
-      font-family: "Quicksand", sans-serif;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s ease, transform 0.2s ease;
-    }
-
-    form button:hover {
-      background-color: #E65A9C; /* Mörkare rosa vid hover */
-      transform: translateY(-2px);
-    }
-
-    @keyframes fadeInText {
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeInImage {
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeInForm {
-      to { opacity: 1; }
-    }
-
-    .sparkle {
-      position: fixed;
-      pointer-events: none; /* Allows clicks to pass through */
-      animation: fadeOut 1s forwards; /* Sparkle fade-out animation */
-      z-index: 9999; /* Ensures sparkles are on top */
-      white-space: nowrap; /* Prevents emoji from breaking into multiple lines */
-    }
-
-    .sparkle.mouse {
-      font-size: 1.2rem;
-    }
-
-    .sparkle.touch {
-      font-size: 3rem;
-    }
-
-    @keyframes fadeOut {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-20px) scale(0.5); }
+    @media (forced-colors: active) {
+      .sticker, .card, .facts, form { border: 2px solid CanvasText; }
+      .btn { border-color: ButtonText; }
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <div class="container">Det mesta är omöjligt, men kul att du försöker! (✿^‿^)</div>
-    <a href="https://open.spotify.com/track/2BBIUV8wIBbqc7HXObzdgH?si=a7c3d06e36cb425b" target="_blank" rel="noopener noreferrer" aria-label="Lyssna på Spotify">
-      <img src="rosett_2.png" alt="Dekorativ rosett som länkar till Spotify" class="rosett" loading="lazy" />
-    </a>
+  <a class="skip" href="#innehall">Hoppa till innehållet</a>
 
-    <form action="https://formspree.io/f/xzzgprrj" method="POST">
-      <input type="email" name="email" id="email" required placeholder="ditt.namn@mail.se">
-      <textarea name="message" id="message" required placeholder="Skriv snälla saker här!"></textarea>
-      <button type="submit">💖</button>
-    </form>
-  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="gnista" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+    <symbol id="hjarta" viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="sonria – till startsidan">
+        <picture>
+          <source srcset="assets/logo/sonria-liggande-negativ.svg" media="(prefers-color-scheme: dark)">
+          <img src="assets/logo/sonria-liggande-farg.svg" alt="" width="639" height="186">
+        </picture>
+      </a>
+      <nav aria-label="Huvudmeny">
+        <ul>
+          <li><a href="#om-mig">Om mig</a></li>
+          <li><a href="#jobbet">Jobbet</a></li>
+          <li><a href="#fritid">Fritid</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="innehall" tabindex="-1">
+    <section class="hero" aria-labelledby="rubrik">
+      <div class="wrap">
+        <div>
+          <p class="hello">Hej, kul att du hittade hit!</p>
+          <h1 id="rubrik">Jag är Christian, men på nätet heter jag sonria.</h1>
+          <p class="lead">Digital strateg i Helsingborg med ett hjärta för bra briefar, kampanjer som håller ihop hela vägen och långa pass på landsvägscykeln.</p>
+          <p>Det här är min lilla hörna av internet. Här kan du läsa lite om vem jag är, vad jag gör om dagarna och vad jag håller på med när datorn är avstängd.</p>
+          <div class="actions">
+            <a class="btn primary" href="#kontakt">Säg hej</a>
+            <a class="btn ghost" href="#om-mig">Mer om mig</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="sticker">
+            <img src="assets/bild/christian-andersson.webp" width="1200" height="1200" alt="Christian Andersson ler mot kameran, i svart t-shirt mot en mörk draperibakgrund." fetchpriority="high" decoding="async">
+          </div>
+          <span class="badge" aria-hidden="true">hej!</span>
+          <svg class="deco s1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gnista"/></svg>
+          <svg class="deco s2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gnista"/></svg>
+          <svg class="deco h1" viewBox="0 0 7 6" aria-hidden="true" focusable="false"><use href="#hjarta"/></svg>
+          <svg class="deco h2" viewBox="0 0 7 6" aria-hidden="true" focusable="false"><use href="#hjarta"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="checker" aria-hidden="true"></div>
+
+    <section class="about" id="om-mig" aria-labelledby="om-mig-rubrik">
+      <div class="wrap">
+        <div>
+          <h2 id="om-mig-rubrik">Lite om mig</h2>
+          <p>Jag har jobbat med digitalt i över tio år, och sedan 2016 som Head of Digital på Scandinavian Retail Center i Helsingborg. Där är jag bryggan mellan kundens mål, mediebyråns brief och de kreativa teamen som ska få allt att hända. Jag trivs bäst när strategi och produktion pratar samma språk.</p>
+          <p>Innan dess var jag digital producent på Ekros &amp; Hultberg, och ännu längre tillbaka pluggade jag journalistik och medieproduktion på Linnéuniversitetet. 2015 läste jag Digital Strategy på Hyper Island, och den utbildningen präglar fortfarande hur jag tänker kring jobbet.</p>
+          <p>Jag är nyfiken av naturen. Ett nytt AI-verktyg, en ny plattform eller ett smartare arbetsflöde? Jag testar gärna först och frågar sen.</p>
+          <div class="aside-note">
+            <h3><img src="assets/logo/sonria-symbol-farg.svg" alt="" width="356" height="298">Varför sonria?</h3>
+            <p>sonria är namnet jag använder nästan överallt: på domänen, som gamertag och i de flesta användarnamn. Rosetten är min symbol. Lite lekfull, ganska rosa och alltid med glimten i ögat.</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Bor i</dt><dd>Helsingborg</dd></div>
+          <div><dt>Jobbar som</dt><dd>Head of Digital</dd></div>
+          <div><dt>I branschen sedan</dt><dd>2012</dd></div>
+          <div><dt>Utbildning</dt><dd>Hyper Island och Linnéuniversitetet</dd></div>
+          <div><dt>Språk</dt><dd>Svenska och engelska</dd></div>
+          <div><dt>På cykeln för</dt><dd>Team Rynkeby Helsingborg</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="checker" aria-hidden="true"></div>
+
+    <section id="jobbet" aria-labelledby="jobbet-rubrik">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="jobbet-rubrik">Det här gör jag gärna</h2>
+          <p>Kort sagt: jag ser till att bra idéer blir färdiga kampanjer, och att de gör det de ska. Ofta för stora livsmedels- och konsumentvarumärken.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="24" fill="#9FFFE0" stroke="#E900AD" stroke-width="3"/><circle cx="28" cy="28" r="14" fill="#FFF5ED" stroke="#E900AD" stroke-width="3"/><circle cx="28" cy="28" r="5" fill="#FF39B9"/></svg>
+            <h3>Digital strategi</h3>
+            <p>Jag översätter affärsmål till digitala planer som går att genomföra, mäta och lära sig av.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect x="6" y="10" width="44" height="38" rx="8" fill="#76E8F4" stroke="#E900AD" stroke-width="3"/><path d="M16 30l8 8 16-16" fill="none" stroke="#42143F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Från brief till leverans</h3>
+            <p>Tidplaner, resurser och flöden som håller, så att kreativa idéer faktiskt når ut i tid och med rätt teknisk finish.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect x="6" y="6" width="44" height="44" rx="10" fill="#FFBCE5" stroke="#E900AD" stroke-width="3"/><rect x="15" y="30" width="6" height="12" rx="2" fill="#42143F"/><rect x="25" y="22" width="6" height="20" rx="2" fill="#42143F"/><rect x="35" y="14" width="6" height="28" rx="2" fill="#FF39B9"/></svg>
+            <h3>Plattformar och data</h3>
+            <p>Meta, TikTok, Google och GA4. Jag coachar team i vad som funkar i kanalerna och hur vi följer upp mot målen.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="24" fill="#FFF5ED" stroke="#E900AD" stroke-width="3"/><path fill="#FF39B9" d="M28 11C29.3 21.5 33 25 43 28C33 31 29.3 34.5 28 45C26.7 34.5 23 31 13 28C23 25 26.7 21.5 28 11Z"/></svg>
+            <h3>AI och nya verktyg</h3>
+            <p>Midjourney, ChatGPT, Runway och det som dyker upp härnäst. Jag testar, lär mig och delar med mig till teamet.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="checker cyan" aria-hidden="true"></div>
+
+    <section class="free" id="fritid" aria-labelledby="fritid-rubrik">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="fritid-rubrik">När datorn är avstängd</h2>
+          <p>Jobbet är kul, men det är här jag laddar batterierna.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="14" cy="36" r="10" fill="#FFF5ED" stroke="#E900AD" stroke-width="3"/><circle cx="42" cy="36" r="10" fill="#FFF5ED" stroke="#E900AD" stroke-width="3"/><path d="M14 36l9-15h14l5 15M23 21l5 15h14M21 16h7" fill="none" stroke="#E900AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Landsvägscykling</h3>
+            <p>Min favoritplats är på cykeln. Jag cyklar för Team Rynkeby Helsingborg, som samlar in pengar till Barncancerfonden, och sköter även lagets PR och community.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect x="5" y="16" width="46" height="32" rx="8" fill="#FFBCE5" stroke="#E900AD" stroke-width="3"/><rect x="18" y="9" width="20" height="9" rx="3" fill="#FFBCE5" stroke="#E900AD" stroke-width="3"/><circle cx="28" cy="32" r="9" fill="#FFF5ED" stroke="#42143F" stroke-width="3"/></svg>
+            <h3>Fotografering</h3>
+            <p>Kameran följer gärna med, både på resor och på hemmaplan. Jag gillar ljus, färg och detaljer som andra går förbi.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><circle cx="28" cy="28" r="22" fill="#76E8F4" stroke="#E900AD" stroke-width="3"/><path d="M8 24c8 2 12-4 18-2s6 10 14 8 8-6 8-6M12 40c6-4 12 0 18-2" fill="none" stroke="#42143F" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3>Resor</h3>
+            <p>Nya platser, ny mat och nya vägar att cykla på. Helst med kameran redo.</p>
+          </li>
+          <li class="card">
+            <svg class="ic" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><rect x="4" y="14" width="48" height="30" rx="15" fill="#9FFFE0" stroke="#E900AD" stroke-width="3"/><path d="M16 23v12M10 29h12" stroke="#42143F" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="25" r="3.5" fill="#FF39B9"/><circle cx="44" cy="32" r="3.5" fill="#42143F"/></svg>
+            <h3>Spel</h3>
+            <p>När det regnar blir det spel. Gamertaggen? sonria, så klart.</p>
+          </li>
+        </ul>
+        <div class="strava">
+          <a class="btn" href="https://www.strava.com/athletes/7053408" rel="me">Följ mina cykelturer på Strava</a>
+          <p>Kudos tas tacksamt emot.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="checker" aria-hidden="true"></div>
+
+    <section class="contact" id="kontakt" aria-labelledby="kontakt-rubrik">
+      <div class="wrap">
+        <div>
+          <h2 id="kontakt-rubrik">Säg hej!</h2>
+          <p>Vill du snacka digitalt, cykling eller bara säga hej? Skriv en rad i formuläret så hör jag av mig.</p>
+          <p>Jag läser allt själv och svarar så snart jag kan.</p>
+        </div>
+        <form id="kontaktformular" action="https://formspree.io/f/xzzgprrj" method="POST" aria-describedby="krav">
+          <p id="krav" class="hint" style="margin:0">Båda fälten behöver fyllas i.</p>
+          <div>
+            <label for="email">Din e-postadress</label>
+            <input type="email" name="email" id="email" required autocomplete="email" inputmode="email" aria-describedby="email-hint">
+            <span class="hint" id="email-hint">Så att jag kan svara dig, till exempel namn@exempel.se.</span>
+          </div>
+          <div>
+            <label for="message">Meddelande</label>
+            <textarea name="message" id="message" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="gotcha">Lämna tomt</label>
+            <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn primary" type="submit">Skicka meddelandet</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img src="assets/logo/sonria-symbol-farg.svg" alt="" width="356" height="298" loading="lazy">
+      <p class="motto">Det mesta är omöjligt, men kul att du försöker! <span aria-hidden="true">(✿^‿^)</span></p>
+      <p>© 2026 Christian Andersson · sonria.se</p>
+    </div>
+  </footer>
 
   <script>
-    function createSparkle(x, y, type) {
-      const sparkle = document.createElement('div');
-      sparkle.textContent = '✨';
-      sparkle.className = `sparkle ${type}`;
-      sparkle.style.left = x + 'px';
-      sparkle.style.top = y + 'px';
-      document.body.appendChild(sparkle);
-      setTimeout(() => sparkle.remove(), 1000);
-    }
+  {
+    // Formuläret skickas utan att lämna sidan. Utan JavaScript fungerar det som vanligt via Formspree.
+    const form = document.getElementById('kontaktformular');
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
 
-    let lastSparkleTime = 0;
-    const sparkleThrottle = 50; // Milliseconds between each sparkle for mouse movement
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      button.disabled = true;
+      status.textContent = 'Skickar …';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.textContent = 'Tack! Ditt meddelande är skickat. Jag hör av mig så snart jag kan.';
+      } catch {
+        status.textContent = 'Något gick fel och meddelandet skickades inte. Försök igen om en stund.';
+      } finally {
+        button.disabled = false;
+      }
+    });
 
+    // Gnistor efter muspekaren: bara med mus och bara om besökaren inte bett om mindre rörelse.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+    let last = 0;
     document.addEventListener('mousemove', e => {
-      // Only create sparkles on devices that support hover (typically desktops)
-      if (window.matchMedia('(hover: hover)').matches) {
-        const now = Date.now();
-        // Throttle the sparkle creation to improve performance
-        if (now - lastSparkleTime > sparkleThrottle) {
-          createSparkle(e.pageX, e.pageY, 'mouse');
-          lastSparkleTime = now;
-        }
-      }
-    });
-
-    // Create sparkles on touch events (for mobile devices)
-    document.addEventListener('touchstart', e => {
-      for (let touch of e.touches) {
-        createSparkle(touch.pageX, touch.pageY, 'touch');
-      }
-    });
+      if (calm.matches || !mouse.matches) return;
+      const now = performance.now();
+      if (now - last < 60) return;
+      last = now;
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 24 24');
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('class', 'sparkle');
+      s.innerHTML = '<use href="#gnista"/>';
+      s.style.left = (e.clientX + 6) + 'px';
+      s.style.top = (e.clientY + 6) + 'px';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1000);
+    }, { passive: true });
+  }
   </script>
 </body>
 </html>
