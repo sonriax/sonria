@@ -1,7 +1,11 @@
-/* sonria color cycling – palettrotation på canvas. v0.1 (förslag 2026-12-18)
-   Användning: sonriaCycle(canvas, data, {button, status})
-   data = {w,h,px(base64, ett index per pixel), pal:[[r,g,b]|null...], ranges:[{lo,hi,rate}], frozen:[steg per range]} */
-function sonriaCycle(canvas, data, ui = {}) {
+/* sonria color cycling – palettrotation på canvas. v0.2 (2026-12-18)
+   Användning: sonriaCycle(canvas, data, {limit})
+   data = {w,h,px(base64, ett index per pixel), pal:[[r,g,b]|null...], ranges:[{lo,hi,rate}], frozen:[steg per range]}
+   Ingen pausknapp: varje körning stannar av sig själv efter högst `limit` sekunder (WCAG 2.2.2 undantaget
+   för rörelse under 5 s). Startar när rosetten kommer in i bild, och igen när man för musen över den.
+   Startar aldrig vid prefers-reduced-motion. */
+function sonriaCycle(canvas, data, opt = {}) {
+  const limit = Math.min(opt.limit || 4.5, 4.9);
   const ctx = canvas.getContext('2d');
   const px = Uint8Array.from(atob(data.px), c => c.charCodeAt(0));
   const img = ctx.createImageData(data.w, data.h);
@@ -9,8 +13,7 @@ function sonriaCycle(canvas, data, ui = {}) {
   const steps = data.frozen.slice();
   const cur = pal.map(c => c);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = false, raf = 0, t0 = 0, offset = 0, visible = true;
-  // Sparad offset så att paus/fortsätt inte hoppar
+  let raf = 0, t0 = 0, offset = 0, end = 0;
   const tStart = ranges.map((r, i) => data.frozen[i] / r.rate);
 
   function draw() {
@@ -28,6 +31,7 @@ function sonriaCycle(canvas, data, ui = {}) {
     ctx.putImageData(img, 0, 0);
   }
   function tick(now) {
+    if (now >= end || document.hidden) { stop(now); return; }
     const t = offset + (now - t0) / 1000;
     let changed = false;
     ranges.forEach((r, i) => {
@@ -37,30 +41,21 @@ function sonriaCycle(canvas, data, ui = {}) {
     if (changed) draw();
     raf = requestAnimationFrame(tick);
   }
-  function run() { if (!raf && playing && visible) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
-  function halt() { if (raf) { cancelAnimationFrame(raf); raf = 0; offset += (performance.now() - t0) / 1000; } }
-  function setPlaying(on) {
-    playing = on;
-    on ? run() : halt();
-    if (ui.button) {
-      ui.button.textContent = on ? 'Pausa animationen' : 'Spela animationen';
-    }
-    if (ui.status) ui.status.textContent = on ? '' : (reduce.matches && !userChose
-      ? 'Pausad eftersom du har valt minskad rörelse i systemet.' : 'Animationen är pausad.');
+  function stop(now) {
+    if (!raf) return;
+    cancelAnimationFrame(raf); raf = 0;
+    offset += (Math.min(now, end) - t0) / 1000;
   }
-  let userChose = false;
-  const KEY = ui.key || 'sonria-rorelse';
-  let saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
-  if (saved) userChose = true;
-  if (ui.button) ui.button.addEventListener('click', () => {
-    userChose = true; setPlaying(!playing);
-    try { sessionStorage.setItem(KEY, playing ? 'spela' : 'paus'); } catch (e) {}
-  });
-  reduce.addEventListener('change', () => { if (!userChose) setPlaying(!reduce.matches); });
-  // Rendera inte när canvasen inte syns eller fliken är dold
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; visible ? run() : halt(); }).observe(canvas);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else if (visible) run(); });
+  function play() {
+    if (raf || reduce.matches) return;
+    t0 = performance.now(); end = t0 + limit * 1000;
+    raf = requestAnimationFrame(tick);
+  }
+  reduce.addEventListener('change', () => { if (reduce.matches) stop(performance.now()); });
+  // En körning första gången rosetten syns, sedan igen vid hovring
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); play(); } });
+  io.observe(canvas);
+  canvas.addEventListener('pointerenter', play);
   draw();
-  setPlaying(saved ? saved === 'spela' : !reduce.matches);
-  return { play: () => setPlaying(true), pause: () => setPlaying(false) };
+  return { play };
 }
