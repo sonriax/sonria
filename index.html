@@ -263,7 +263,11 @@
 
     /* Sidfot */
     footer { padding-block: 3rem; text-align: center; }
-    footer img { width: 72px; margin: 0 auto 1rem; }
+    /* Pixelrosett med color cycling (profilsektionen Rörelse). Heltalsskala ×2, aldrig fri skalning. */
+    .pixelrosett { display: grid; justify-items: center; gap: .5rem; margin-bottom: 1rem; }
+    .pixelrosett canvas, .pixelrosett img { display: block; width: 96px; height: 80px; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .btn.liten { min-height: 44px; padding: .45rem 1rem; font-size: .9375rem; border-width: 2px; }
+    footer .rosett-status { margin: 0; min-height: 1.6em; font-size: .9375rem; }
     footer p { margin: 0 auto .5rem; color: var(--soft); }
     footer .motto { font: 500 1.25rem/1.4 var(--head); color: var(--ink); }
 
@@ -477,13 +481,29 @@
 
   <footer>
     <div class="wrap">
-      <img src="assets/logo/sonria-symbol-farg.svg" alt="" width="356" height="298" loading="lazy">
+      <div class="pixelrosett">
+        <canvas id="rosett" width="48" height="40" aria-hidden="true"></canvas>
+        <noscript><img src="assets/bild/sonria-rosett-pixel-fryst-192.png" alt="" width="96" height="80" loading="lazy"></noscript>
+        <button class="btn ghost liten" id="rosett-knapp" type="button" hidden>Pausa animationen</button>
+        <p class="rosett-status" id="rosett-status" role="status"></p>
+      </div>
       <p class="motto">Det mesta är omöjligt, men kul att du försöker! <span aria-hidden="true">(✿^‿^)</span></p>
       <p>© 2026 Christian Andersson · sonria.se</p>
     </div>
   </footer>
 
+  <script src="assets/js/sonria-cycle.js"></script>
   <script>
+  {
+    // Pixelrosetten i sidfoten: paletten roterar, pixlarna står still. Pausknapp (WCAG 2.2.2),
+    // startar inte vid minskad rörelse och står still när den inte syns.
+    const rosett = document.getElementById('rosett');
+    const knapp = document.getElementById('rosett-knapp');
+    if (typeof sonriaCycle === 'function') {
+      knapp.hidden = false;
+      sonriaCycle(rosett, {"w":48,"h":40,"px":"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","pal":[null,[233,0,173],[255,245,237],[255,138,207],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,188,229],[255,200,234],[255,214,239],[255,230,244],[255,245,237],[255,230,244],[255,214,239],[255,200,234],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,163,218],[255,174,222],[255,186,227],[255,174,222],[255,163,218],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,57,185],[255,85,195],[255,114,205],[255,85,195],[255,57,185],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[130,234,245],[143,237,247],[130,234,245],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[182,245,250],[226,252,254],[255,255,255],[255,255,255],[226,252,254],[182,245,250],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[118,232,244],[140,242,234],[159,255,224],[207,255,240],[207,255,240],[159,255,224],[140,242,234]],"ranges":[{"lo":4,"hi":35,"rate":12},{"lo":36,"hi":51,"rate":6},{"lo":52,"hi":71,"rate":7.5},{"lo":72,"hi":95,"rate":6},{"lo":96,"hi":131,"rate":10},{"lo":132,"hi":167,"rate":10}],"frozen":[17,4,4,0,4,0]}, { button: knapp, status: document.getElementById('rosett-status') });
+    }
+  }
   {
     // Formuläret skickas utan att lämna sidan. Utan JavaScript fungerar det som vanligt via Formspree.
     const form = document.getElementById('kontaktformular');
